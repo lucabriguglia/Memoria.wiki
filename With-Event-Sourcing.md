@@ -1,5 +1,4 @@
 By using the SendAndPublishAsync<IDomainCommand, IAggregateRoot> method, the dispatcher will automatically publish the events of the aggregate returned by the handler and save those events to the event store.
-A working example can be found at https://github.com/lucabriguglia/OpenCQRS/tree/master/examples
 
 First, create a command and an event:
 
@@ -32,7 +31,7 @@ public class Product : AggregateRoot
         if (string.IsNullOrEmpty(title))
             throw new ApplicationException("Product title is required.");
 
-        AddEvent(new ProductCreated
+        AddAndApplyEvent(new ProductCreated
         {
             AggregateId = Id,
             Title = title
@@ -44,7 +43,7 @@ public class Product : AggregateRoot
         if (string.IsNullOrEmpty(title))
             throw new ApplicationException("Product title is required.");
 
-        AddEvent(new ProductTitleUpdated
+        AddAndApplyEvent(new ProductTitleUpdated
         {
             AggregateId = Id,
             Title = title
@@ -65,8 +64,8 @@ public class Product : AggregateRoot
 ```
 
 Note that the empty constructor is required in order to create a new object.
-After every command has been executed, an event is added to the pending event list calling the AddEvent method.
-The Apply methods are called automatically when new events are added and are also used to load the object from history when GetById method of the Repository is called.
+After every command has been executed, an event is added to the pending event list and applied to the domain object by calling the AddAndApplyEvent method.
+The Apply methods are also used to load the object from history when GetById method of the Repository is called.
 
 Create the first handler:
 
@@ -116,7 +115,7 @@ public class ProductCreatedHandlerAsync : IEventHandlerAsync<ProductCreated>
 }
 ```
 
-At this point, the aggregate and the first event have been saved to the event store and the product can be retrieved using the repository.
+The aggregate and the first event have been saved to the event store and the product can be retrieved from history using the repository.
 
 New commands, events and handlers can now be added:
 
@@ -176,7 +175,7 @@ await dispatcher.SendAndPublishAsync<UpdateProductTitle, Product>(new UpdateProd
 ```
 
 A new event is saved and the read model is updated using the event handler.
-Next time the aggregate is loaded from the repository, two events will be applied in order to recreate the current state.
+Next time the aggregate is loaded from history using the repository, two events will be applied in order to recreate the current state.
 
 Note the two optional properties can be saved for the domain events:
 - UserId (Guid)
