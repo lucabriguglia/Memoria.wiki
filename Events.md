@@ -11,31 +11,31 @@ Next, create one or more handlers:
 ```C#
 public class SomethingHappenedHandlerAsyncOne : IEventHandlerAsync<SomethingHappened>
 {
-    private readonly IMyService _myService;
+    private readonly IServiceOne _serviceOne;
 
-    public SomethingHappenedHandlerAsyncOne(IMyService myService)
+    public SomethingHappenedHandlerAsyncOne(IServiceOne serviceOne)
     {
-        _myService = myService;
+        _serviceOne = serviceOne;
     }
 
     public Task HandleAsync(SomethingHappened @event)
     {
-        await _myService.MyMethodAsync();
+        await _serviceOne.CreateSomethingElseAsync();
     }
 }
 
 public class SomethingHappenedHandlerAsyncTwo : IEventHandlerAsync<SomethingHappened>
 {
-    private readonly IMyService _myService;
+    private readonly IServiceTwo _serviceTwo;
 
-    public SomethingHappenedHandlerAsyncTwo(IMyService myService)
+    public SomethingHappenedHandlerAsyncTwo(IServiceTwo serviceTwo)
     {
-        _myService = myService;
+        _serviceTwo = serviceTwo;
     }
 
     public Task HandleAsync(SomethingHappened @event)
     {
-        await _myService.MyMethodAsync();
+        await _serviceTwo.CreateSomethingElseAsync();
     }
 }
 ```
