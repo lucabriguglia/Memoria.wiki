@@ -1,1 +1,85 @@
-Configuration
+## Register services
+
+In ConfigureServices method of Startup.cs:
+
+```C#
+services.AddOpenCqrs(typeof(CreateProduct), typeof(GetProduct));
+```
+
+CreateProduct is an sample command and GetProduct is a sample query.
+In this scenario, commands and queries are in two different assemblies.
+Both assemblies need to be registered.
+
+A domain store database provider needs to be registered as well in order to use the event sourcing functionalities.
+After the NuGet package of your choice has been installed, please register the database provider:
+
+```C#
+services
+    .AddOpenCqrs(typeof(CreateProduct), typeof(GetProduct))
+    .AddSqlServerProvider(Configuration);
+```
+
+## Configure Services
+
+In Configure method of Startup.cs:
+
+For CosmosDB Sql (DocumentDB):
+
+```C#
+public void Configure(IApplicationBuilder app, IOptions<CosmosDBSettings> settings)
+{
+    app.UseOpenCqrs().EnsureCosmosDbSqlDbCreated(settings);
+}
+```
+
+For Entity Framework Core (SqlServer, MySQL, PostgreSQL and Sqlite):
+
+```C#
+public void Configure(IApplicationBuilder app)
+{
+    app.UseOpenCqrs().EnsureDomainDbCreated();
+}
+```
+
+## Settings
+
+Update appsettings.json with the following configurations.
+
+For CosmosDB SQL (DocumentDB):
+
+```JSON
+{
+  "DomainDbConfiguration": {
+    "ServerEndpoint": "https://localhost:8081",
+    "AuthKey": "C2y6yDjf5/R+ob0N8A7Cgv30VRDJIWEHLM+4QDU5DE2nQ9nDuVTqobD4b8mGGyPMbIZnqyMsEcaGQy67XIw/Jw==",
+    "DatabaseId": "DomainStore",
+    "AggregateCollectionId": "Aggregates",
+    "CommandCollectionId": "Commands",
+    "EventCollectionId": "Events"
+  }
+}
+```
+
+For CosmosDB MongoDB:
+
+```JSON
+{
+  "DomainDbConfiguration": {
+    "ConnectionString": "mongodb://localhost:C2y6yDjf5/R+ob0N8A7Cgv30VRDJIWEHLM+4QDU5DE2nQ9nDuVTqobD4b8mGGyPMbIZnqyMsEcaGQy67XIw/Jw==@localhost:10255/admin?ssl=true",
+    "DatabaseName": "DomainStore",
+    "AggregateCollectionName": "Aggregates",
+    "CommandCollectionName": "Commands",
+    "EventCollectionName": "Events"
+  }
+}
+```
+
+For Entity Framework Core (SqlServer, MySQL, PostgreSQL and Sqlite):
+
+```JSON
+{
+  "DomainDbConfiguration": {
+    "ConnectionString": "Server=(localdb)\\mssqllocaldb;Database=DomainDb;Trusted_Connection=True;MultipleActiveResultSets=true"
+  }
+}
+```
