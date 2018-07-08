@@ -94,3 +94,5 @@ await _dispatcher.SendAndPublishAsync<CreateProduct, Product>(command)
 ```
 
 The read model(s) can be created the same way we would have done using Event Sourcing, using event handlers.
+
+The main difference here is that we are using a normal repository for saving the aggregate but at the same time we have the complete history of all the changes that happened to the domain (all events are automatically saved anyway by the dispatcher).
