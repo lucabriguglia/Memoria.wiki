@@ -12,7 +12,7 @@ Or via Paket CLI
 
     paket add OpenCqrs
 
-## Installing database provider package
+## Installing a database provider package
 
 In order to use the Event Sourcing functionalities, a database provider needs to be installed.
 OpenCQRS currently supports the following database providers:
