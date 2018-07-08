@@ -1,1 +1,1 @@
-Welcome to the Weapsy.CQRS wiki!
+Welcome to the OpenCQRS wiki!
