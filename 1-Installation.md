@@ -1,5 +1,3 @@
-#Installation
-
 ## Installing main package
 
 Via Package Manager
@@ -18,12 +16,16 @@ Or via Paket CLI
 
 In order to use the Event Sourcing functionalities, a database provider needs to be installed.
 OpenCQRS currently supports the following database providers:
-- CosmosDB SQL (DocumentDB)
-- CosmosDB MongoDB
-- SqlServer
-- MySql
-- PostgreSql
-- Sqlite
+
+For CosmosDB:
+- OpenCqrs.Store.CosmosDB.Sql (DocumentDB)
+- OpenCqrs.Store.CosmosDB.MongoDB
+
+For Entity Framework Core:
+- OpenCqrs.Store.EF.SqlServer
+- OpenCqrs.Store.EF.MySql
+- OpenCqrs.Store.EF.PostgreSql
+- OpenCqrs.Store.EF.Sqlite
 
 Via Package Manager
 
@@ -32,7 +34,6 @@ Via Package Manager
 Or via .NET CLI
 
     dotnet add package OpenCqrs.Store.CosmosDB.MongoDB
-
 
 Or via Paket CLI
 
