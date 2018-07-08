@@ -121,7 +121,7 @@ New commands, events and handlers can now be added:
 
 ```C#
 public class UpdateProductTitle : DomainCommand
-- {
+{
     public string Title { get; set; }
 }
 
