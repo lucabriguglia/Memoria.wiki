@@ -6,16 +6,4 @@ There are 3 kinds of messages:
 - [Events](https://github.com/OpenCQRS/OpenCQRS/wiki/Events) (multiple handlers)
 - [Queries](https://github.com/OpenCQRS/OpenCQRS/wiki/Queries) (single handler that returns a result)
 
-* SendAsync<TCommand>(TCommand command) 
-* ICommandHandlerAsync<TCommand>
-
-* SendAsync<TCommand, TAggregate>(TCommand command)
-* ICommandHandlerWithWithDomainEventsAsync<TCommand>
-
-* SendAndPublishAsync<TCommand>(TCommand command)
-* ICommandHandlerWithWithEventsAsync<TCommand>
-
-* SendAndPublishAsync<TCommand, TAggregate>(TCommand command)
-* ICommandHandlerWithWithDomainEventsAsync<TCommand>
-
 
