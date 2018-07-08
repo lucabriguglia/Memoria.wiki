@@ -1,5 +1,3 @@
-### Event Sourcing
-
 By using the SendAndPublishAsync<IDomainCommand, IAggregateRoot> method, the dispatcher will automatically publish the events of the aggregate returned by the handler and save those events to the event store.
 A working example can be found at https://github.com/lucabriguglia/OpenCQRS/tree/master/examples
 
