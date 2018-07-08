@@ -5,5 +5,7 @@
    * [Commands](https://github.com/OpenCQRS/OpenCQRS/wiki/Commands)
    * [Events](https://github.com/OpenCQRS/OpenCQRS/wiki/Events)
    * [Queries](https://github.com/OpenCQRS/OpenCQRS/wiki/Queries)
-* [Event Sourcing](https://github.com/OpenCQRS/OpenCQRS/wiki/Event-Sourcing)
+* [Domain](https://github.com/OpenCQRS/OpenCQRS/wiki/Domain)
+   * [With Event Sourcing](https://github.com/OpenCQRS/OpenCQRS/wiki/With-Event-Sourcing)
+   * [Without Event Sourcing](https://github.com/OpenCQRS/OpenCQRS/wiki/Without-Event-Sourcing)
 * [Roadmap](https://github.com/OpenCQRS/OpenCQRS/wiki/Roadmap)
