@@ -20,11 +20,11 @@ public class ProductCreated : DomainEvent
 }
 ```
 
-Next, create a domain object that implements IAggregateRoot, the aggregate does not need to inherits from AggregateRoot.
+Next, create a domain object that inherits from AggregateRoot.
 This is how a Procuct class might look like:
 
 ```C#
-public class Product : IAggregateRoot
+public class Product : AggregateRoot
 {
     public Guid Id { get; private set; }
     public string Title { get; private set; }
