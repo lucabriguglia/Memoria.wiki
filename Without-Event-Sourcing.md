@@ -1,6 +1,6 @@
 Remember that:
-- CQRS **IS NOT** Event Sourcing
-- Event Sourcing **IS** CQRS
+- CQRS **DOES NOT NEED** Event Sourcing
+- Event Sourcing **NEEDS** CQRS
 
 Event Sourcing functionalities of OpenCQRS can also be used just as an advanced logging system for your domain.
 The CQRS pattern does not need the domain object to be recreated from history by loading all past events.
