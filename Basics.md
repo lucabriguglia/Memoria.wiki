@@ -10,7 +10,9 @@ Mapping between Dispatcher Method and Message Handler:
 
 | Method | Handler |
 | --- | --- |
-| SendAsync<TCommand> | ICommandHandlerAsync |
+| SendAsync | ICommandHandlerAsync |
 | SendAsync<TCommand, TAggregate> | ICommandHandlerWithDomainEventsAsync |
-| SendAndPublishAsync<TCommand> | ICommandHandlerWithEventsAsync |
+| SendAndPublishAsync | ICommandHandlerWithEventsAsync |
 | SendAndPublishAsync<TCommand, TAggregate> | ICommandHandlerWithDomainEventsAsync |
+| PublishAsync | IEventHandlerAsync |
+| GetResultAsync | IQueryHandlerAsync |
