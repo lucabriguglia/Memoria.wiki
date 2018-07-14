@@ -6,7 +6,7 @@ There are 3 kinds of messages:
 - [Events](https://github.com/OpenCQRS/OpenCQRS/wiki/Events) (multiple handlers)
 - [Queries](https://github.com/OpenCQRS/OpenCQRS/wiki/Queries) (single handler that returns a result)
 
-Mapping between Dispatcher Method and Message Handler:
+Mapping between dispatcher methods and message handlers:
 
 | Method | Handler |
 | --- | --- |
