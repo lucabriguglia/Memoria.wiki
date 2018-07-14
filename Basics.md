@@ -7,6 +7,7 @@ There are 3 kinds of messages:
 - [Queries](https://github.com/OpenCQRS/OpenCQRS/wiki/Queries) (single handler that returns a result)
 
 Mapping between Dispatcher Method and Message Handler:
+
 | Method | Handler |
 | --- | --- |
 | SendAsync<TCommand> | ICommandHandlerAsync |
