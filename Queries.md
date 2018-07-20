@@ -1,4 +1,4 @@
-First, create a model to be returned and a query:
+First, create a model to be returned and a query that implements the IQuery interface:
 
 ```C#
 public class Something
@@ -18,9 +18,9 @@ Next, create the handler:
 ```C#
 public class GetSomethingQueryHandlerAsync : IQueryHandlerAsync<GetSomething, Something>
 {
-    public Task<Something> RetrieveAsync(GetSomething query)
+    public async Task<Something> RetrieveAsync(GetSomething query)
     {
-        return _db.Somethings.FirstOrDefaultAsync(x => x.Id == query.Id);
+        return await _db.Somethings.FirstOrDefaultAsync(x => x.Id == query.Id);
     }
 }
 ```
@@ -28,6 +28,6 @@ public class GetSomethingQueryHandlerAsync : IQueryHandlerAsync<GetSomething, So
 And finally, get the result using the dispatcher:
 
 ```C#
-var query = new GetSomething{ Id = 123 };
+var query = new GetSomething { Id = 123 };
 var something = await _dispatcher.GetResultAsync<GetSomething, Something>(query);
 ```
