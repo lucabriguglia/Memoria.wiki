@@ -1,4 +1,4 @@
-First, create an event:
+First, create an event that implements the IEvent interface:
 
 ```C#
 public class SomethingHappened : IEvent
@@ -18,7 +18,7 @@ public class SomethingHappenedHandlerAsyncOne : IEventHandlerAsync<SomethingHapp
         _serviceOne = serviceOne;
     }
 
-    public Task HandleAsync(SomethingHappened @event)
+    public async Task HandleAsync(SomethingHappened @event)
     {
         await _serviceOne.CreateSomethingElseAsync();
     }
@@ -33,7 +33,7 @@ public class SomethingHappenedHandlerAsyncTwo : IEventHandlerAsync<SomethingHapp
         _serviceTwo = serviceTwo;
     }
 
-    public Task HandleAsync(SomethingHappened @event)
+    public async Task HandleAsync(SomethingHappened @event)
     {
         await _serviceTwo.CreateSomethingElseAsync();
     }
