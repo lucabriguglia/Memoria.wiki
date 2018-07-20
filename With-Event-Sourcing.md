@@ -91,6 +91,7 @@ var command = new CreateProduct
     AggregateId = Guid.NewGuid(),
     Title = "My brand new product"
 };
+
 await _dispatcher.SendAndPublishAsync<CreateProduct, Product>(command)
 ```
 
