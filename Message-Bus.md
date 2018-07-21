@@ -1,1 +1,37 @@
-Message Bus
+OpenCQRS now supports Azure Service Bus (Queues only at the moment) and commands/events can be automatically sent to the bus.
+
+First you need to create your own namespace and queue in Azure Portal.
+Queues are **NOT** currently created automatically by OpenCQRS, so you need to create them manually in Azure Portal.
+
+Please, follow the instruction contained in the following page: https://docs.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dotnet-get-started-with-queues.
+
+Once you have your connection string and queue(s) are created, you need to update the configuration in the appsettings.json file by inserting the connection string:
+
+```JSON
+{
+  "ServiceBusConfiguration": {
+    "ConnectionString": "your-azure-service-bus-connection-string"
+  }
+}
+```
+
+Using this functionality is really simple.
+Your event class just needs to implement the IBusQueueMessage interface:
+
+```C#
+public class SomethingHappened : IEvent, IBusQueueMessage
+{
+    public DateTime? ScheduledEnqueueTimeUtc { get; set; }
+    public string QueueName { get; set; } = "something-happened";
+}
+```
+
+Where QueueName is obviously the name of the queue you want your message to be sent to, and ScheduledEnqueueTimeUtc is an optional property that can be used to specify when the message needs to be visible to the consumer. If nothing is set, the message will be delivered immediately.
+
+A message can be also sent directly using the IBusMessageDispatcher interface in the OpenCqrs.Bus namespace:
+
+```C#
+var command = new DoSomething(); // It needs to implement the IBusQueueMessage interface
+await _busMessageDispatcher.DispatchAsync(command)
+```
+
