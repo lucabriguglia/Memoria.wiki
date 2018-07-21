@@ -19,6 +19,16 @@ services
     .AddSqlServerProvider(Configuration);
 ```
 
+A message bus provider needs to be registered as well in order to use the message bus functionalities.
+OpenCQRS currently supports Azure Service Bus only. After the NuGet package has been installed, please register the provider:
+
+```C#
+services
+    .AddOpenCqrs(typeof(CreateProduct), typeof(GetProduct))
+    .AddSqlServerProvider(Configuration)
+    .AddServiceBusProvider(Configuration);
+```
+
 ## Configure Services
 
 In Configure method of Startup.cs:
@@ -80,6 +90,16 @@ For Entity Framework Core (SqlServer, MySQL, PostgreSQL and Sqlite):
 {
   "DomainDbConfiguration": {
     "ConnectionString": "Server=(localdb)\\mssqllocaldb;Database=DomainDb;Trusted_Connection=True;MultipleActiveResultSets=true"
+  }
+}
+```
+
+For Azure Service Bus:
+
+```JSON
+{
+  "ServiceBusConfiguration": {
+    "ConnectionString": "your-azure-service-bus-connection-string"
   }
 }
 ```
