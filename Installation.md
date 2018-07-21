@@ -38,3 +38,20 @@ Or via .NET CLI
 Or via Paket CLI
 
     paket add OpenCqrs.Store.CosmosDB.MongoDB
+
+## Installing a message bus provider package
+
+In order to use the Message Bus functionalities, a provider needs to be installed.
+OpenCQRS currently supports Azure Service bus only.
+
+Via Package Manager
+
+    Install-Package OpenCqrs.Bus.ServiceBus
+    
+Or via .NET CLI
+
+    dotnet add package OpenCqrs.Bus.ServiceBus
+
+Or via Paket CLI
+
+    paket add OpenCqrs.Bus.ServiceBus
