@@ -112,9 +112,6 @@ public class ProductCreatedHandlerAsync : IEventHandlerAsync<ProductCreated>
         };
 
         FakeReadDatabase.Products.Add(model);
-
-        // Or a message can be sent via a message bus and handled by a different service
-        // Note that a message bus integration will be added to OpenCQRS
     }
 }
 ```
