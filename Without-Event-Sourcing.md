@@ -88,9 +88,10 @@ var command = new CreateProduct
     AggregateId = Guid.NewGuid(),
     Title = "My brand new product"
 };
+
 await _dispatcher.SendAndPublishAsync<CreateProduct, Product>(command)
 ```
 
-The read model(s) can be created the same way we would have done using Event Sourcing, using event handlers.
+The read model(s) can be created the same way we would have done using Event Sourcing, using event handlers or better using a message bus.
 
-The main difference here is that we are using a normal repository for saving the aggregate but at the same time we have the complete history of all the changes that happened to the domain (all events are automatically saved anyway by the dispatcher).
+The main difference here is that we are using a normal repository for saving our normalised data but at the same time we have the complete history of all the changes that happened to the domain (all events are automatically saved anyway by the dispatcher).
