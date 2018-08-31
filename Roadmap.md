@@ -12,5 +12,7 @@ _**Released 18/08/2018**_
 
 ## Version 5.3 (Q3 2018)
 - Add logger
-- Add snapshots to event sourcing
 - Add in memory data provider
+
+## Version 5.4 (Q3 2018)
+- Add snapshots to event sourcing
