@@ -11,8 +11,10 @@ _**Released 18/08/2018**_
 - Add expected version to domain commands
 
 ## Version 5.3 (Q3 2018)
-- Add logger
+_**Released 22/09/2018**_
 - Add in memory data provider
 
-## Version 5.4 (Q3 2018)
-- Add snapshots to event sourcing
+## Version 6.0 (Q1 2019)
+- Optional command saving
+- IDispatcher refactoring
+- Add aggregate store
