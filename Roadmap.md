@@ -15,6 +15,10 @@ _**Released 22/09/2018**_
 - Add in memory data provider
 
 ## Version 6.0 (Q1 2019)
+_**Released 23/03/2019**_
 - Optional command saving
 - IDispatcher refactoring
 - Add aggregate store
+
+## Version 6.1 (Q2 2019)
+(_TBC_)
