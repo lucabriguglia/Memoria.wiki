@@ -1,6 +1,6 @@
-OpenCQRS now supports Azure Service Bus and commands/events can be automatically sent to the bus.
+OpenCQRS supports Azure Service Bus and commands/events can be automatically sent to the bus.
 
-First you need to create your own namespace and queue(s) in Azure Portal.
+First you need to create your own namespace and queue(s)/topic(s) on Azure.
 Queues and Topics are **NOT** currently created automatically by OpenCQRS, so you need to create them manually in Azure Portal.
 
 Please, follow the instruction contained in the following page: https://docs.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dotnet-get-started-with-queues.
