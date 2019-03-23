@@ -1,4 +1,4 @@
-By using the SendAndPublishAsync<IDomainCommand, IAggregateRoot> method, the dispatcher will automatically publish the events of the aggregate returned by the handler and save those events to the event store.
+By using the SendAsync<IDomainCommand, IAggregateRoot> method, the dispatcher will automatically publish the events of the aggregate returned by the handler and save those events to the event store.
 
 First, create a command and an event:
 
@@ -64,13 +64,13 @@ public class Product : AggregateRoot
 ```
 
 Note that the empty constructor is required in order to create a new object.
-After every command has been executed, an event is added to the pending event list and applied to the domain object by calling the AddAndApplyEvent method.
+After every command is executed, an event is added to the pending list of events and applied to the domain object by calling the AddAndApplyEvent method.
 The Apply methods are also used to load the object from history when GetById method of the Repository is called.
 
 Create the first handler:
 
 ```C#
-public class CreateProductHandlerAsync : ICommandHandlerWithDomainEventsAsync<CreateProduct>
+public class CreateProductHandlerAsync : IDomainCommandHandlerAsync<CreateProduct>
 {
     public async Task<IEnumerable<IDomainEvent>> HandleAsync(CreateProduct command)
     {
@@ -96,7 +96,7 @@ await _dispatcher.SendAndPublishAsync<CreateProduct, Product>(command)
 ```
 
 At this stage, we might want to create our read model.
-It can be achieved by creating an event handler that will be automatically called after the command is executed:
+It can be achieved by creating an event handler that will be called after the execution of the command:
 
 ```C#
 public class ProductCreatedHandlerAsync : IEventHandlerAsync<ProductCreated>
@@ -131,7 +131,7 @@ public class ProductTitleUpdated : DomainEvent
     public string Title { get; set; }
 }
 
-public class UpdateProductTitleHandlerAsync : ICommandHandlerWithDomainEventsAsync<UpdateProductTitle>
+public class UpdateProductTitleHandlerAsync : IDomainCommandHandlerAsync<UpdateProductTitle>
 {
     private readonly IRepository<Product> _repository;
 
