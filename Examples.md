@@ -1,2 +1,0 @@
-* **OpenCqrsCli**. A console app using Net Core 2 that implements Commands, Events using OpenCQRS (https://github.com/kbarkhausen/OpenCqrsCli).
-* **Microservices example**. Microservices and Docker with .Net Core and Azure Service Fabric (http://elvanydev.com/Microservices-part3).
