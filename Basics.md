@@ -11,8 +11,6 @@ Mapping between dispatcher methods and message handlers:
 | Method | Handler |
 | --- | --- |
 | SendAsync | ICommandHandlerAsync |
-| SendAsync<TCommand, TAggregate> | ICommandHandlerWithDomainEventsAsync |
-| SendAndPublishAsync | ICommandHandlerWithEventsAsync |
-| SendAndPublishAsync<TCommand, TAggregate> | ICommandHandlerWithDomainEventsAsync |
+| SendAsync<TCommand, TAggregate> | IDomainCommandHandlerAsync |
 | PublishAsync | IEventHandlerAsync |
 | GetResultAsync | IQueryHandlerAsync |
