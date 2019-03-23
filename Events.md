@@ -1,7 +1,7 @@
 First, create an event that implements the IEvent interface:
 
 ```C#
-public class SomethingHappened : Event
+public class SomethingHappened : IEvent
 {
 }
 ```
