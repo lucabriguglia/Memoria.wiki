@@ -92,7 +92,7 @@ var command = new CreateProduct
     Title = "My brand new product"
 };
 
-await _dispatcher.SendAndPublishAsync<CreateProduct, Product>(command)
+await _dispatcher.SendAsync<CreateProduct, Product>(command)
 ```
 
 At this stage, we might want to create our read model.
@@ -168,7 +168,7 @@ public class ProductTitleUpdatedHandlerAsync : IEventHandlerAsync<ProductTitleUp
 As per prevoius example, the dispatcher can be used to update the product.
 
 ```C#
-await dispatcher.SendAndPublishAsync<UpdateProductTitle, Product>(new UpdateProductTitle
+await dispatcher.SendAsync<UpdateProductTitle, Product>(new UpdateProductTitle
 {
     AggregateId = productId,
     Title = "Updated product title"
