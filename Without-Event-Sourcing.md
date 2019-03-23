@@ -53,7 +53,7 @@ public class Product : AggregateRoot
 Create the handler:
 
 ```C#
-public class CreateProductHandlerAsync : ICommandHandlerWithDomainEventsAsync<CreateProduct>
+public class CreateProductHandlerAsync : IDomainCommandHandlerAsync<CreateProduct>
 {
     private readonly IProductRepository _repository;
 
@@ -89,7 +89,7 @@ var command = new CreateProduct
     Title = "My brand new product"
 };
 
-await _dispatcher.SendAndPublishAsync<CreateProduct, Product>(command)
+await _dispatcher.SendAsync<CreateProduct, Product>(command)
 ```
 
 The read model(s) can be created the same way we would have done using Event Sourcing, using event handlers or better using a message bus.
