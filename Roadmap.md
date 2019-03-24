@@ -21,4 +21,5 @@ _**Released 23/03/2019**_
 - Add aggregate store
 
 ## Version 6.1 (Q2 2019)
-(_TBC_)
+- Event type mapper configuration in startup
+- ...
