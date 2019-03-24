@@ -1,5 +1,3 @@
-## Basic Usage
-
 The dispatcher will automatically publish any events returned by the handler.
 
 First, create a command that implements the ICommand interface:
