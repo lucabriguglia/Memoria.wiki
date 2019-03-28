@@ -19,6 +19,31 @@ services
     .AddSqlServerProvider(Configuration);
 ```
 
+You can also set a few options during startup:
+
+```C#
+services
+    .AddOpenCqrs(typeof(CreateProduct), typeof(GetProduct))
+    .AddOptions(opt =>
+    {
+        opt.PublishEvents = true;
+        opt.SaveCommandData = false;
+    })
+    .AddSqlServerProvider(Configuration);
+```
+
+**PublishEvents**
+- The value indicating whether events are published automatically. 
+- Default value is true.
+- The default behavior can be overridden by setting the PublishEvents in any command.
+
+**SaveCommandData**
+- The value indicating whether commands are saved alongside events. 
+- Default value is true.
+- The default behavior can be overridden by setting the SaveCommandData in any domain command.
+
+
+
 A message bus provider needs to be registered as well in order to use the message bus functionalities.
 OpenCQRS currently supports Azure Service Bus only. After the NuGet package has been installed, please register the provider:
 
