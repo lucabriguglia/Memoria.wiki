@@ -18,8 +18,8 @@ In order to use the Event Sourcing functionalities, a database provider needs to
 OpenCQRS currently supports the following database providers:
 
 For CosmosDB:
-- OpenCqrs.Store.CosmosDB.Sql (DocumentDB)
-- OpenCqrs.Store.CosmosDB.MongoDB
+- OpenCqrs.Store.Cosmos.Sql (DocumentDB)
+- OpenCqrs.Store.Cosmos.Mongo
 
 For Entity Framework Core:
 - OpenCqrs.Store.EF.SqlServer
@@ -29,15 +29,15 @@ For Entity Framework Core:
 
 Via Package Manager
 
-    Install-Package OpenCqrs.Store.CosmosDB.MongoDB
+    Install-Package OpenCqrs.Store.Cosmos.Mongo
     
 Or via .NET CLI
 
-    dotnet add package OpenCqrs.Store.CosmosDB.MongoDB
+    dotnet add package OpenCqrs.Store.Cosmos.Mongo
 
 Or via Paket CLI
 
-    paket add OpenCqrs.Store.CosmosDB.MongoDB
+    paket add OpenCqrs.Store.Cosmos.Mongo
 
 ## Installing a message bus provider package
 
