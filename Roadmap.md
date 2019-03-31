@@ -1,5 +1,6 @@
 ## Version 6.1 (Q2 2019)
 - Event type mapper configuration in startup
+- Support for RabbitMQ
 - ...
 
 ## Version 6.0 (Q1 2019)
