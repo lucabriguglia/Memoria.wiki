@@ -1,15 +1,20 @@
-## Version 6.1 (Q2 2019)
-- Event type mapper configuration in startup
-- Support for RabbitMQ
+## Version 6.2 (Q2 2019)
+- Bus message additional properties
+- Transactional processing between handlers
 - ...
 
-## Version 6.0 (Q1 2019)
+## Version 6.1
+_**Released 06/05/2019**_
+- Event type mapper configuration in startup
+- Support for RabbitMQ
+
+## Version 6.0
 _**Released 23/03/2019**_
 - Optional command saving
 - IDispatcher refactoring
 - Add aggregate store
 
-## Version 5.3 (Q3 2018)
+## Version 5.3
 _**Released 22/09/2018**_
 - Add in memory data provider
 
