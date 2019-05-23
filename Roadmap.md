@@ -1,7 +1,10 @@
-## Version 6.2 (Q2 2019)
+## Version 1.1 (Q2 2019)
 - Bus message additional properties
 - Transactional processing between handlers
 - ...
+
+## Version 1.0 (26/05/2019)
+Identical to 6.1 with the exception of a new name.
 
 ## Version 6.1
 _**Released 06/05/2019**_
