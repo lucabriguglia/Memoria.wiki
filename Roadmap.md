@@ -1,10 +1,11 @@
-## (new name) 1.1 (Q2 2019)
+## Kledex 1.1 (Q2 2019)
 - Bus message additional properties
 - Transactional processing between handlers
 - ...
 
-## (new name) 1.0 (26/05/2019)
-Identical to 6.1 with the exception of a new name.
+## Kledex 1.0
+_**Released 25/05/2019**_
+Identical to OpenCQRS 6.1 with the exception of a new name.
 
 ## OpenCQRS 6.1
 _**Released 06/05/2019**_
