@@ -1,7 +1,9 @@
-OpenCQRS supports Azure Service Bus and commands/events can be automatically sent to the bus.
+Kledex supports Azure Service Bus and RabbitMQ and commands/events can be automatically sent to the bus.
+
+**Azure Service Bus**
 
 First you need to create your own namespace and queue(s)/topic(s) on Azure.
-Queues and Topics are **NOT** currently created automatically by OpenCQRS, so you need to create them manually in Azure Portal.
+Queues and Topics are **NOT** currently created automatically by Kledex, so you need to create them manually in Azure Portal.
 
 Please, follow the instruction contained in the following page: https://docs.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dotnet-get-started-with-queues.
 
