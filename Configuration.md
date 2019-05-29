@@ -3,7 +3,7 @@
 In ConfigureServices method of Startup.cs:
 
 ```C#
-services.AddOpenCqrs(typeof(CreateProduct), typeof(GetProduct));
+services.AddKledex(typeof(CreateProduct), typeof(GetProduct));
 ```
 
 CreateProduct is an sample command and GetProduct is a sample query.
@@ -15,7 +15,7 @@ After the NuGet package of your choice has been installed, please register the d
 
 ```C#
 services
-    .AddOpenCqrs(typeof(CreateProduct), typeof(GetProduct))
+    .AddKledex(typeof(CreateProduct), typeof(GetProduct))
     .AddSqlServerProvider(Configuration);
 ```
 
@@ -23,7 +23,7 @@ You can also set a few options during startup:
 
 ```C#
 services
-    .AddOpenCqrs(typeof(CreateProduct), typeof(GetProduct))
+    .AddKledex(typeof(CreateProduct), typeof(GetProduct))
     .AddOptions(opt =>
     {
         opt.PublishEvents = true;
@@ -42,14 +42,12 @@ services
 - Default value is true.
 - The default behavior can be overridden by setting the SaveCommandData in any domain command.
 
-
-
 A message bus provider needs to be registered as well in order to use the message bus functionalities.
-OpenCQRS currently supports Azure Service Bus only. After the NuGet package has been installed, please register the provider:
+Kledex currently supports Azure Service Bus and RabbitMQ. After the NuGet package has been installed, please register the provider:
 
 ```C#
 services
-    .AddOpenCqrs(typeof(CreateProduct), typeof(GetProduct))
+    .AddKledex(typeof(CreateProduct), typeof(GetProduct))
     .AddSqlServerProvider(Configuration)
     .AddServiceBusProvider(Configuration);
 ```
@@ -63,7 +61,7 @@ For CosmosDB Sql (DocumentDB):
 ```C#
 public void Configure(IApplicationBuilder app, IOptions<CosmosDBSettings> settings)
 {
-    app.UseOpenCqrs().EnsureCosmosDbSqlDbCreated(settings);
+    app.UseKledex().EnsureCosmosDbSqlDbCreated(settings);
 }
 ```
 
@@ -72,7 +70,7 @@ For Entity Framework Core (SqlServer, MySQL, PostgreSQL and Sqlite):
 ```C#
 public void Configure(IApplicationBuilder app)
 {
-    app.UseOpenCqrs().EnsureDomainDbCreated();
+    app.UseKledex().EnsureDomainDbCreated();
 }
 ```
 
@@ -125,6 +123,16 @@ For Azure Service Bus:
 {
   "ServiceBusConfiguration": {
     "ConnectionString": "your-azure-service-bus-connection-string"
+  }
+}
+```
+
+For RabbitMQ:
+
+```JSON
+{
+  "RabbitMQConfiguration": {
+    "ConnectionString": "your-rabbit-mq-connection-string"
   }
 }
 ```
