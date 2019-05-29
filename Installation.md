@@ -2,56 +2,56 @@
 
 Via Package Manager
 
-    Install-Package OpenCqrs
+    Install-Package Kledex
    
 Or via .NET CLI
 
-    dotnet add package OpenCqrs
+    dotnet add package Kledex
     
 Or via Paket CLI
 
-    paket add OpenCqrs
+    paket add Kledex
 
 ## Installing a database provider package
 
 In order to use the Event Sourcing functionalities, a database provider needs to be installed.
-OpenCQRS currently supports the following database providers:
+Kledex currently supports the following database providers:
 
 For CosmosDB:
-- OpenCqrs.Store.Cosmos.Sql (DocumentDB)
-- OpenCqrs.Store.Cosmos.Mongo
+- Kledex.Store.Cosmos.Sql (DocumentDB)
+- Kledex.Store.Cosmos.Mongo
 
 For Entity Framework Core:
-- OpenCqrs.Store.EF.SqlServer
-- OpenCqrs.Store.EF.MySql
-- OpenCqrs.Store.EF.PostgreSql
-- OpenCqrs.Store.EF.Sqlite
+- Kledex.Store.EF.SqlServer
+- Kledex.Store.EF.MySql
+- Kledex.Store.EF.PostgreSql
+- Kledex.Store.EF.Sqlite
 
 Via Package Manager
 
-    Install-Package OpenCqrs.Store.Cosmos.Mongo
+    Install-Package Kledex.Store.Cosmos.Mongo
     
 Or via .NET CLI
 
-    dotnet add package OpenCqrs.Store.Cosmos.Mongo
+    dotnet add package Kledex.Store.Cosmos.Mongo
 
 Or via Paket CLI
 
-    paket add OpenCqrs.Store.Cosmos.Mongo
+    paket add Kledex.Store.Cosmos.Mongo
 
 ## Installing a message bus provider package
 
 In order to use the Message Bus functionalities, a provider needs to be installed.
-OpenCQRS currently supports Azure Service Bus only.
+Kledex currently supports Azure Service Bus and RabbitMQ.
 
 Via Package Manager
 
-    Install-Package OpenCqrs.Bus.ServiceBus
+    Install-Package Kledex.Bus.ServiceBus
     
 Or via .NET CLI
 
-    dotnet add package OpenCqrs.Bus.ServiceBus
+    dotnet add package Kledex.Bus.ServiceBus
 
 Or via Paket CLI
 
-    paket add OpenCqrs.Bus.ServiceBus
+    paket add Kledex.Bus.ServiceBus
