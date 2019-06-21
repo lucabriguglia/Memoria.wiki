@@ -1,7 +1,7 @@
 ## Kledex 1.1 (Q2 2019)
 - Bus message additional properties
 - Transactional processing between handlers
-- Increment aggregate root version number when an event is applied
+- Increment aggregate root version when an event is applied
 
 ## Kledex 1.0
 _**Released 25/05/2019**_
