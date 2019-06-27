@@ -1,6 +1,8 @@
+## Kledex 1.2 (Q3 2019)
+- Transactional processing between handlers
+
 ## Kledex 1.1 (Q2 2019)
 - Bus message additional properties
-- Transactional processing between handlers
 - Increment aggregate root version when an event is applied
 
 ## Kledex 1.0
