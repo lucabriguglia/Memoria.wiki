@@ -1,5 +1,6 @@
 ## Kledex 1.2 (Q3 2019)
 - Transactional processing between handlers
+- New command handler interface with no events
 
 ## Kledex 1.1 (Q2 2019)
 - Bus message additional properties
