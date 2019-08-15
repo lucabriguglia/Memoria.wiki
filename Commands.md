@@ -1,6 +1,6 @@
 The dispatcher will automatically publish any events returned by the handler unless the property PublishEvents is to false on a global or a command level.
 
-First, create a command that inherits the Command class:
+First, create a command that inherits from the Command class:
 
 ```C#
 public class DoSomething : Command
@@ -8,7 +8,7 @@ public class DoSomething : Command
 }
 ```
 
-Second, create an event that inherits the Event class:
+Second, create an event that inherits from the Event class:
 
 ```C#
 public class SomethingHappened : Event
