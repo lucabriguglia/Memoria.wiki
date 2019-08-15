@@ -2,7 +2,7 @@ Remember that CQRS does **NOT** need Event Sourcing.
 
 Event Sourcing functionalities of Kledex can be used just as an advanced logging system for your domain.
 The CQRS pattern does not need the domain object to be recreated from history by loading all past events.
-The single source of truth can be a SQL Server database with normalised data (or any other data provider).
+The single source of truth can be a SQL Server database with normalised data (or any other data provider) and use the read model to optimised queries.
 
 First, create a command and an event:
 
