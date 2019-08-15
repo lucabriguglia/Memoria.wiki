@@ -1,7 +1,9 @@
-First, create an event that implements the IEvent interface:
+Kledex automatically publishes events unless the feature is disabled (global or command). Events can also be published directly using the dispatcher. Either way there are a few steps to follow in order to handle the events.
+
+First, create an event that inherits from the Event class:
 
 ```C#
-public class SomethingHappened : IEvent
+public class SomethingHappened : Event
 {
 }
 ```
@@ -20,7 +22,7 @@ public class SomethingHappenedHandlerAsyncOne : IEventHandlerAsync<SomethingHapp
 
     public async Task HandleAsync(SomethingHappened @event)
     {
-        await _serviceOne.CreateSomethingElseAsync();
+        await _serviceOne.DoSomethingElseAsync();
     }
 }
 
@@ -35,12 +37,12 @@ public class SomethingHappenedHandlerAsyncTwo : IEventHandlerAsync<SomethingHapp
 
     public async Task HandleAsync(SomethingHappened @event)
     {
-        await _serviceTwo.CreateSomethingElseAsync();
+        await _serviceTwo.DoSomethingElseAsync();
     }
 }
 ```
 
-And finally, publish the event using the dispatcher:
+As already mentioned, events can be published automatically after a command has been executed or published directly using the dispatcher:
 
 ```C#
 var @event = new SomethingHappened();
