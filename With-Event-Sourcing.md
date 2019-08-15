@@ -96,7 +96,7 @@ await _dispatcher.SendAsync<CreateProduct, Product>(command)
 ```
 
 At this stage, we might want to create our read model.
-It can be achieved by creating an event handler that will be called after the execution of the command:
+It can be achieved by sending a message to a bus or by creating an event handler that will be called after the execution of the command:
 
 ```C#
 public class ProductCreatedHandlerAsync : IEventHandlerAsync<ProductCreated>
