@@ -1,4 +1,4 @@
-By using the SendAsync<IDomainCommand, IAggregateRoot> method, the dispatcher will automatically publish the events of the aggregate returned by the handler and save those events to the event store.
+By using the SendAsync<IDomainCommand, IAggregateRoot> method, the dispatcher will automatically publish the events returned by the handler and save those events to the event store (alongside aggregate and commands).
 
 First, create a command and an event:
 
