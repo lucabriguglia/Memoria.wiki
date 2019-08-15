@@ -11,7 +11,7 @@ In this scenario, commands and queries are in two different assemblies.
 Both assemblies need to be registered.
 
 A domain store database provider needs to be registered as well in order to use the event sourcing functionalities.
-After the NuGet package of your choice has been installed, please register the database provider:
+After the NuGet package of your choice has been installed, register the database provider:
 
 ```C#
 services
@@ -19,7 +19,7 @@ services
     .AddSqlServerProvider(Configuration);
 ```
 
-You can also set a few options during startup:
+You can also set a few options:
 
 ```C#
 services
@@ -43,7 +43,7 @@ services
 - The default behavior can be overridden by setting the SaveCommandData in any domain command.
 
 A message bus provider needs to be registered as well in order to use the message bus functionalities.
-Kledex currently supports Azure Service Bus and RabbitMQ. After the NuGet package has been installed, please register the provider:
+Kledex currently supports Azure Service Bus and RabbitMQ. After the NuGet package has been installed, register a provider:
 
 ```C#
 services
