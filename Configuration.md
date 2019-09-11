@@ -59,7 +59,7 @@ In Configure method of Startup.cs:
 For CosmosDB Sql (DocumentDB):
 
 ```C#
-public void Configure(IApplicationBuilder app, IOptions<CosmosDBSettings> settings)
+public void Configure(IApplicationBuilder app, IOptions<DomainDbConfiguration> settings)
 {
     app.UseKledex().EnsureCosmosDbSqlDbCreated(settings);
 }
