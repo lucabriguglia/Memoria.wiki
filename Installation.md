@@ -14,7 +14,6 @@ Or via Paket CLI
 
 ## Installing a database provider package
 
-In order to use the Event Sourcing functionalities, a database provider needs to be installed.
 Kledex currently supports the following database providers:
 
 For CosmosDB:
@@ -41,8 +40,9 @@ Or via Paket CLI
 
 ## Installing a message bus provider package
 
-In order to use the Message Bus functionalities, a provider needs to be installed.
-Kledex currently supports Azure Service Bus and RabbitMQ.
+Kledex currently supports the following message bus providers:
+- Kledex.Bus.ServiceBus
+- Kledex.Bus.RabbitMQ
 
 Via Package Manager
 
