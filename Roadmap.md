@@ -5,6 +5,7 @@
 ## Kledex 1.2 (Q4 2019)
 - Simplify dispatcher for queries
 - Upgrade to .NET Core 3.0
+- New sample applications (with and without event sourcing)
 
 ## Kledex 1.1
 _**Released 18/07/2019**_
