@@ -1,8 +1,13 @@
-## Kledex 1.2 (Q3 2019)
+## Kledex 1.3 (Q4 2019)
+- Simplify dispatcher for commands
 - Transactional processing between handlers
-- New command handler interface with no events
 
-## Kledex 1.1 (Q2 2019)
+## Kledex 1.2 (Q4 2019)
+- Simplify dispatcher for queries
+- Upgrade to .NET Core 3.0
+
+## Kledex 1.1
+_**Released 18/07/2019**_
 - Bus message additional properties
 - Increment aggregate root version when an event is applied
 
