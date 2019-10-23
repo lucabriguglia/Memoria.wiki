@@ -1,8 +1,11 @@
-## Kledex 1.3 (Q4 2019)
+## Kledex 2.0 (Q1 2020)
 - Simplify dispatcher for commands
+
+## Kledex 1.3 (Q4 2019)
 - Transactional processing between handlers
 
-## Kledex 1.2 (Q4 2019)
+## Kledex 1.2
+_**Released 23/10/2019**_
 - Simplify dispatcher for queries
 - Upgrade to .NET Core 3.0
 - New sample applications (with and without event sourcing)
