@@ -7,7 +7,7 @@ public class Something
     public string Name { get; set; }
 }
 
-public class GetSomething : IQuery
+public class GetSomething : IQuery<Something>
 {
     public int Id { get; set; }
 }
@@ -29,5 +29,5 @@ And finally, get the result using the dispatcher:
 
 ```C#
 var query = new GetSomething { Id = 123 };
-var something = await _dispatcher.GetResultAsync<GetSomething, Something>(query);
+var something = await _dispatcher.GetResultAsync(query);
 ```
