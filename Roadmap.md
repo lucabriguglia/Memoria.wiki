@@ -1,8 +1,8 @@
-## Kledex 2.0 (Q1 2020)
-- Simplify dispatcher for commands
-
-## Kledex 1.3 (Q4 2019)
+## Kledex 2.1 (Q1 2020)
 - Transactional processing between handlers
+
+## Kledex 2.0 (Q4 2019)
+- Simplify dispatcher for commands
 
 ## Kledex 1.2
 _**Released 23/10/2019**_
