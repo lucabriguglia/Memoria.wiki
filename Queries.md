@@ -18,7 +18,7 @@ Next, create the handler:
 ```C#
 public class GetSomethingQueryHandlerAsync : IQueryHandlerAsync<GetSomething, Something>
 {
-    public async Task<Something> RetrieveAsync(GetSomething query)
+    public async Task<Something> HandleAsync(GetSomething query)
     {
         return await _db.Somethings.FirstOrDefaultAsync(x => x.Id == query.Id);
     }
