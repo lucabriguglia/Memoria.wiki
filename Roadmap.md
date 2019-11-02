@@ -3,6 +3,8 @@
 
 ## Kledex 2.0 (Q4 2019)
 - Simplify dispatcher for commands
+- Unify command handlers
+- Optional command result
 
 ## Kledex 1.2
 _**Released 23/10/2019**_
