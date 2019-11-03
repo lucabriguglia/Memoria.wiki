@@ -1,7 +1,7 @@
 By using the SendAsync method, the dispatcher will automatically publish the events set in the response of the handler and save those events to the domain store (alongside aggregate and command).
 
-First, create a domain object that inherits from AggregateRoot.
-This is how a simple Product class might look like:
+First, create a domain object that inherits from **AggregateRoot**.
+This is how a simple _Product_ class might look like:
 
 ```C#
 public class Product : AggregateRoot
@@ -50,8 +50,8 @@ public class Product : AggregateRoot
 ```
 
 Note that the empty constructor is required in order to create a new object.
-After every command is executed, an event is added to the pending list of events and applied to the domain object by calling the AddAndApplyEvent method.
-The Apply methods are also used to load the object from history when GetById method of the Repository is called.
+After every command is executed, an event is added to the pending list of events and applied to the domain object by calling the **AddAndApplyEvent** method.
+The **Apply** methods are also used to load the object from history when _GetById_ method of the Repository is called.
 
 Next, create a command and an event:
 
