@@ -70,7 +70,7 @@ public class ProductCreated : DomainEvent
 Create the first handler:
 
 ```C#
-public class CreateProductHandlerAsync : ICommandHandlerAsync<CreateProduct>
+public class CreateProductHandler : ICommandHandlerAsync<CreateProduct>
 {
     public async Task<CommandResponse> HandleAsync(CreateProduct command)
     {
@@ -102,7 +102,7 @@ At this stage, we might want to create our read model.
 It can be achieved by sending a message to a bus or by creating an event handler that will be called after the execution of the command:
 
 ```C#
-public class ProductCreatedHandlerAsync : IEventHandlerAsync<ProductCreated>
+public class ProductCreatedHandler : IEventHandlerAsync<ProductCreated>
 {
     public async Task HandleAsync(ProductCreated @event)
     {
@@ -134,7 +134,7 @@ public class ProductTitleUpdated : DomainEvent
     public string Title { get; set; }
 }
 
-public class UpdateProductTitleHandlerAsync : ICommandHandlerAsync<UpdateProductTitle>
+public class UpdateProductTitleHandler : ICommandHandlerAsync<UpdateProductTitle>
 {
     private readonly IRepository<Product> _repository;
 
@@ -159,7 +159,7 @@ public class UpdateProductTitleHandlerAsync : ICommandHandlerAsync<UpdateProduct
     }
 }
 
-public class ProductTitleUpdatedHandlerAsync : IEventHandlerAsync<ProductTitleUpdated>
+public class ProductTitleUpdatedHandler : IEventHandlerAsync<ProductTitleUpdated>
 {
     public async Task HandleAsync(ProductTitleUpdated @event)
     {
