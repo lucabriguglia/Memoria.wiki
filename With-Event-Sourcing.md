@@ -1,21 +1,7 @@
-By using the SendAsync<IDomainCommand, IAggregateRoot> method, the dispatcher will automatically publish the events returned by the handler and save those events to the event store (alongside aggregate and commands).
+By using the SendAsync method, the dispatcher will automatically publish the events set in the response of the handler and save those events to the domain store (alongside aggregate and command).
 
-First, create a command and an event:
-
-```C#
-public class CreateProduct : DomainCommand
-{
-    public string Title { get; set; }
-}
-
-public class ProductCreated : DomainEvent
-{
-    public string Title { get; set; }
-}
-```
-
-Next, create a domain object that inherits from AggregateRoot.
-This is how a Procuct class might look like:
+First, create a domain object that inherits from AggregateRoot.
+This is how a simple Product class might look like:
 
 ```C#
 public class Product : AggregateRoot
@@ -67,18 +53,35 @@ Note that the empty constructor is required in order to create a new object.
 After every command is executed, an event is added to the pending list of events and applied to the domain object by calling the AddAndApplyEvent method.
 The Apply methods are also used to load the object from history when GetById method of the Repository is called.
 
+Next, create a command and an event:
+
+```C#
+public class CreateProduct : DomainCommand<Product>
+{
+    public string Title { get; set; }
+}
+
+public class ProductCreated : DomainEvent
+{
+    public string Title { get; set; }
+}
+```
+
 Create the first handler:
 
 ```C#
-public class CreateProductHandlerAsync : IDomainCommandHandlerAsync<CreateProduct>
+public class CreateProductHandlerAsync : ICommandHandlerAsync<CreateProduct>
 {
-    public async Task<IEnumerable<IDomainEvent>> HandleAsync(CreateProduct command)
+    public async Task<CommandResponse> HandleAsync(CreateProduct command)
     {
         await Task.CompletedTask;
 
         var product = new Product(command.AggregateId, command.Title);
 
-        return product.Events;
+        return new CommandResponse
+        {
+            Events = product.Events
+        };
     }
 }
 ```
@@ -92,7 +95,7 @@ var command = new CreateProduct
     Title = "My brand new product"
 };
 
-await _dispatcher.SendAsync<CreateProduct, Product>(command)
+await _dispatcher.SendAsync(command)
 ```
 
 At this stage, we might want to create our read model.
@@ -121,7 +124,7 @@ The aggregate and the first event have been saved to the event store and the pro
 New commands, events and handlers can now be added:
 
 ```C#
-public class UpdateProductTitle : DomainCommand
+public class UpdateProductTitle : DomainCommand<Product>
 {
     public string Title { get; set; }
 }
@@ -131,7 +134,7 @@ public class ProductTitleUpdated : DomainEvent
     public string Title { get; set; }
 }
 
-public class UpdateProductTitleHandlerAsync : IDomainCommandHandlerAsync<UpdateProductTitle>
+public class UpdateProductTitleHandlerAsync : ICommandHandlerAsync<UpdateProductTitle>
 {
     private readonly IRepository<Product> _repository;
 
@@ -140,7 +143,7 @@ public class UpdateProductTitleHandlerAsync : IDomainCommandHandlerAsync<UpdateP
         _repository = repository;
     }
 
-    public async Task<IEnumerable<IDomainEvent>> HandleAsync(UpdateProductTitle command)
+    public async Task<CommandResponse> HandleAsync(UpdateProductTitle command)
     {
         var product = await _repository.GetByIdAsync(command.AggregateId);
 
@@ -149,7 +152,10 @@ public class UpdateProductTitleHandlerAsync : IDomainCommandHandlerAsync<UpdateP
 
         product.UpdateTitle(command.Title);
 
-        return product.Events;
+        return new CommandResponse
+        {
+            Events = product.Events
+        };
     }
 }
 
@@ -168,7 +174,7 @@ public class ProductTitleUpdatedHandlerAsync : IEventHandlerAsync<ProductTitleUp
 As per prevoius example, the dispatcher can be used to update the product.
 
 ```C#
-await dispatcher.SendAsync<UpdateProductTitle, Product>(new UpdateProductTitle
+await dispatcher.SendAsync(new UpdateProductTitle
 {
     AggregateId = productId,
     Title = "Updated product title"
