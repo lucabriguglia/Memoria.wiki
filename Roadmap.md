@@ -1,7 +1,8 @@
 ## Kledex 2.1 (Q1 2020)
 - Transactional processing between handlers
 
-## Kledex 2.0 (Q4 2019)
+## Kledex 2.0
+_**Released 03/11/2019**_
 - Simplify dispatcher for commands
 - Unify command handlers
 - Optional command result
