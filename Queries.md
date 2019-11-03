@@ -1,4 +1,4 @@
-First, create a model to be returned and a query that implements the IQuery interface:
+First, create a model to be returned and a query that implements the **IQuery<>** interface:
 
 ```C#
 public class Something
