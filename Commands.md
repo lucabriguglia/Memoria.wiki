@@ -82,3 +82,5 @@ public class DoSomethingHandler : ICommandHandlerAsync<DoSomething>
     }
 }
 ```
+
+Note the two optional properties can be set in the commands: UserId and Source.
