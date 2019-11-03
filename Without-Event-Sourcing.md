@@ -4,22 +4,8 @@ Event Sourcing functionalities of Kledex can be used just as an advanced logging
 The CQRS pattern does not need the domain object to be recreated from history by loading all past events.
 The single source of truth can be a SQL Server database with normalised data (or any other data provider) and use the read model to optimised queries.
 
-First, create a command and an event:
-
-```C#
-public class CreateProduct : DomainCommand
-{
-    public string Title { get; set; }
-}
-
-public class ProductCreated : DomainEvent
-{
-    public string Title { get; set; }
-}
-```
-
-Next, create a domain object that inherits from AggregateRoot.
-This is how a Procuct class might look like:
+First, create a domain object that inherits from AggregateRoot.
+This is how a Product class might look like:
 
 ```C#
 public class Product : AggregateRoot
@@ -50,10 +36,24 @@ public class Product : AggregateRoot
 }
 ```
 
+Next, create a command and an event:
+
+```C#
+public class CreateProduct : DomainCommand<Product>
+{
+    public string Title { get; set; }
+}
+
+public class ProductCreated : DomainEvent
+{
+    public string Title { get; set; }
+}
+```
+
 Create the handler:
 
 ```C#
-public class CreateProductHandlerAsync : IDomainCommandHandlerAsync<CreateProduct>
+public class CreateProductHandlerAsync : ICommandHandlerAsync<CreateProduct>
 {
     private readonly IProductRepository _repository;
 
@@ -62,18 +62,21 @@ public class CreateProductHandlerAsync : IDomainCommandHandlerAsync<CreateProduc
         _repository = repository;
     }
 
-    public async Task<IEnumerable<IDomainEvent>> HandleAsync(CreateProduct command)
+    public async Task<CommandResponse> HandleAsync(CreateProduct command)
     {
         var product = new Product(command.AggregateId, command.Title);
 
         await _repository.CreateProduct(product);
 
-        return new List<IDomainEvent>
+        return new CommandResponse
         {
-            new ProductCreated
+            Events = new List<IDomainEvent>()
             {
-                AggregateId = product.Id,
-                Title = product.Title
+                new ProductCreated
+                {
+                    AggregateRootId = product.Id,
+                    Title = product.Name
+                }
             }
         };
     }
@@ -89,7 +92,7 @@ var command = new CreateProduct
     Title = "My brand new product"
 };
 
-await _dispatcher.SendAsync<CreateProduct, Product>(command)
+await _dispatcher.SendAsync(command)
 ```
 
 The read model(s) can be created the same way we would have done using Event Sourcing, using event handlers or better using a message bus.
