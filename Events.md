@@ -11,7 +11,7 @@ public class SomethingHappened : Event
 Next, create one or more handlers:
 
 ```C#
-public class SomethingHappenedHandlerAsyncOne : IEventHandlerAsync<SomethingHappened>
+public class SomethingHappenedHandlerOne : IEventHandlerAsync<SomethingHappened>
 {
     private readonly IServiceOne _serviceOne;
 
@@ -26,7 +26,7 @@ public class SomethingHappenedHandlerAsyncOne : IEventHandlerAsync<SomethingHapp
     }
 }
 
-public class SomethingHappenedHandlerAsyncTwo : IEventHandlerAsync<SomethingHappened>
+public class SomethingHappenedHandlerTwo : IEventHandlerAsync<SomethingHappened>
 {
     private readonly IServiceTwo _serviceTwo;
 
