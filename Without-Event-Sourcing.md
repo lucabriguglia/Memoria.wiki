@@ -53,7 +53,7 @@ public class ProductCreated : DomainEvent
 Create the handler:
 
 ```C#
-public class CreateProductHandlerAsync : ICommandHandlerAsync<CreateProduct>
+public class CreateProductHandler : ICommandHandlerAsync<CreateProduct>
 {
     private readonly IProductRepository _repository;
 
