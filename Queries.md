@@ -16,7 +16,7 @@ public class GetSomething : IQuery<Something>
 Next, create the handler:
 
 ```C#
-public class GetSomethingQueryHandlerAsync : IQueryHandlerAsync<GetSomething, Something>
+public class GetSomethingQueryHandler : IQueryHandlerAsync<GetSomething, Something>
 {
     public async Task<Something> HandleAsync(GetSomething query)
     {
