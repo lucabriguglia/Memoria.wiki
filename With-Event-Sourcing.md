@@ -183,7 +183,3 @@ await dispatcher.SendAsync(new UpdateProductTitle
 
 A new event is saved and the read model is updated using the event handler.
 Next time the aggregate is loaded from history using the repository, two events will be applied in order to recreate the current state.
-
-Note the two optional properties can be set in the domain commands that will automatically be saved in the domain events(both string):
-- UserId
-- Source
