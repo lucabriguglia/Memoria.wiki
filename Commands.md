@@ -31,6 +31,7 @@ public class DoSomethingHandler : ICommandHandlerAsync<DoSomething>
     public async Task<CommandResponse> HandleAsync(DoSomething command)
     {
         await _myService.MyMethodAsync();
+
         return new CommandResponse
         {
             Events = new List<IDomainEvent>()
@@ -71,6 +72,7 @@ public class DoSomethingHandler : ICommandHandlerAsync<DoSomething>
     public async Task<CommandResponse> HandleAsync(DoSomething command)
     {
         await _myService.MyMethodAsync();
+
         return new CommandResponse
         {
             Events = new List<IDomainEvent>()
