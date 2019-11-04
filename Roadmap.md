@@ -1,5 +1,5 @@
 ## Kledex 2.1 (Q1 2020)
-- Transactional processing between handlers
+- CosmosDB SQL API EF database provider 
 
 ## Kledex 2.0
 _**Released 03/11/2019**_
