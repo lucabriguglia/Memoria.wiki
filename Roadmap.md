@@ -23,7 +23,7 @@ _**Released 18/07/2019**_
 
 ## Kledex 1.0
 _**Released 25/05/2019**_
-Identical to OpenCQRS 6.1 with the exception of a new name.
+Identical to OpenCQRS 6.1 but re-branded.
 
 ## OpenCQRS 6.1
 _**Released 06/05/2019**_
