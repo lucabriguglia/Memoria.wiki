@@ -1,5 +1,8 @@
-## Kledex 2.1 (Q1 2020)
+## Kledex 2.2 (Q1 2020)
 - CosmosDB SQL API EF database provider 
+
+## Kledex 2.1 (Q4 2019)
+- Command validation
 
 ## Kledex 2.0
 _**Released 03/11/2019**_
