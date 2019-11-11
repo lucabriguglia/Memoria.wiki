@@ -1,5 +1,6 @@
 ## Kledex 2.2 (Q1 2020)
-- CosmosDB SQL API EF database provider 
+- CosmosDB SQL API EF database provider
+- Cache Manager
 
 ## Kledex 2.1
 _**Released 11/11/2019**_
