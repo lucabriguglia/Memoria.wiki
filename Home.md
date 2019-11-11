@@ -10,5 +10,6 @@ Welcome to the wiki!
    - [With Event Sourcing](https://github.com/lucabriguglia/Kledex/wiki/With-Event-Sourcing)
    - [Without Event Sourcing](https://github.com/lucabriguglia/Kledex/wiki/Without-Event-Sourcing)
 - [Message Bus](https://github.com/lucabriguglia/Kledex/wiki/Message-Bus)
+- [Validation](https://github.com/lucabriguglia/Kledex/wiki/Validation)
 - [Samples](https://github.com/lucabriguglia/Kledex/wiki/Samples)
 - [Roadmap](https://github.com/lucabriguglia/Kledex/wiki/Roadmap)
