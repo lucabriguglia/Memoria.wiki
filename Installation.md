@@ -26,32 +26,13 @@ For Entity Framework Core:
 - Kledex.Store.EF.PostgreSql
 - Kledex.Store.EF.Sqlite
 
-Via Package Manager
-
-    Install-Package Kledex.Store.Cosmos.Mongo
-    
-Or via .NET CLI
-
-    dotnet add package Kledex.Store.Cosmos.Mongo
-
-Or via Paket CLI
-
-    paket add Kledex.Store.Cosmos.Mongo
-
 ## Installing a message bus provider package
 
 Kledex currently supports the following message bus providers:
 - Kledex.Bus.ServiceBus
 - Kledex.Bus.RabbitMQ
 
-Via Package Manager
+## Installing a validation provider package
 
-    Install-Package Kledex.Bus.ServiceBus
-    
-Or via .NET CLI
-
-    dotnet add package Kledex.Bus.ServiceBus
-
-Or via Paket CLI
-
-    paket add Kledex.Bus.ServiceBus
+Kledex currently supports the following validation providers:
+- Kledex.Validation.FluentValidation
