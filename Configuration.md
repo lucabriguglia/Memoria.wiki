@@ -52,6 +52,16 @@ services
     .AddServiceBusProvider(Configuration);
 ```
 
+Add a validation provider if you want your commands to be validated before the command handler is called:
+
+```C#
+services
+    .AddKledex(typeof(CreateProduct), typeof(GetProduct))
+    .AddSqlServerProvider(Configuration)
+    .AddServiceBusProvider(Configuration)
+    .AddFluentValidationProvider();
+```
+
 ## Configure Services
 
 In Configure method of Startup.cs:
